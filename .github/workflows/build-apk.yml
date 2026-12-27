@@ -45,11 +45,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Add N-150.apk v4" || true
+          git commit -m "Update N-150.apk v5" || true
           git push || true
-      - name: Publish APK to release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: n150-v4
-          name: N 150 v4
-          files: app/build/outputs/apk/debug/app-debug.apk
