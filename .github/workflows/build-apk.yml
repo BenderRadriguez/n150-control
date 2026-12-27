@@ -36,9 +36,20 @@ jobs:
           echo "/opt/gradle-8.9/bin" >> $GITHUB_PATH
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Copy APK to workspace
+        run: |
+          mkdir -p APK
+          cp app/build/outputs/apk/debug/app-debug.apk APK/N-150.apk
+      - name: Commit APK to repository
+        run: |
+          git config user.name "BenderRadriguez"
+          git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
+          git add APK/N-150.apk
+          git commit -m "Add N-150.apk v4" || true
+          git push || true
       - name: Publish APK to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: n150-v3
-          name: N 150 v3
+          tag_name: n150-v4
+          name: N 150 v4
           files: app/build/outputs/apk/debug/app-debug.apk
