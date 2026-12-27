@@ -30,7 +30,8 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.btn_printer).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                openUrl("http://192.168.31.99/");
+                openUrl(isLan() ? "http://192.168.31.99/"
+                                : "https://n150.tailc642c9.ts.net:7443/");
             }
         });
     }
