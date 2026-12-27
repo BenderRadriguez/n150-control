@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ToggleButton;
 
 public class MainActivity extends Activity {
@@ -31,8 +30,7 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.btn_printer).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                openUrl(isLan() ? "http://192.168.31.138:8090/printer.html"
-                                : "https://n150.tailc642c9.ts.net:8091/printer.html");
+                openUrl("http://192.168.31.99/");
             }
         });
     }

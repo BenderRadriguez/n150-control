@@ -13,10 +13,11 @@ jobs:
       ANDROID_SDK_ROOT: /opt/android-sdk
     steps:
       - uses: actions/checkout@v5
-      - name: Add launcher icon
+      - name: Add images
         run: |
           mkdir -p app/src/main/res/drawable
           base64 -d icon.b64 > app/src/main/res/drawable/ic_launcher.png
+          cp app/src/main/res/drawable/ic_launcher.png app/src/main/res/drawable/bg_home.png
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -45,5 +46,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Update N-150.apk v5" || true
+          git commit -m "Update N-150.apk v6" || true
           git push || true
