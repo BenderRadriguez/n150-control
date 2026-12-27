@@ -2,7 +2,6 @@ package com.example.n150control;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -45,8 +44,8 @@ public class MainActivity extends Activity {
     }
 
     private void updateMode() {
-        btnLan.setBackgroundColor(Color.parseColor(lan ? "#3A8FC1" : "#1B2B4A"));
-        btnTs.setBackgroundColor(Color.parseColor(!lan ? "#3A8FC1" : "#1B2B4A"));
+        btnLan.setBackgroundResource(lan ? R.drawable.tile_active : R.drawable.tile);
+        btnTs.setBackgroundResource(!lan ? R.drawable.tile_active : R.drawable.tile);
     }
 
     private void openUrl(String url) {

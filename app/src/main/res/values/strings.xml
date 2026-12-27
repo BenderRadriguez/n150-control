@@ -3,9 +3,6 @@
     <string name="mode_lan">LAN</string>
     <string name="mode_ts">Tailscale</string>
     <string name="tile_umbrel">Umbrel OS</string>
-    <string name="tile_umbrel_sub">Server dashboard</string>
     <string name="tile_site">N150 Web UI</string>
-    <string name="tile_site_sub">VPN, stats, settings</string>
     <string name="tile_printer">3D Printer</string>
-    <string name="tile_printer_sub">-fluidd-</string>
 </resources>
