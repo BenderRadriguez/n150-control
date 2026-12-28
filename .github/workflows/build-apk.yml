@@ -37,7 +37,7 @@ jobs:
           unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-8.9/bin" >> $GITHUB_PATH
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace > /tmp/build.log 2>&1; RC=$?; tail -40 /tmp/build.log; exit $RC
+        run: gradle assembleDebug --no-daemon
       - name: Copy APK to workspace
         run: |
           mkdir -p APK
@@ -47,5 +47,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Update N-150.apk v12" || true
+          git commit -m "Update N-150.apk v13: fitted icons + mode labels" || true
           git push || true
