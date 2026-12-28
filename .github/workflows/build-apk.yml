@@ -19,7 +19,6 @@ jobs:
           base64 -d icon.b64 > app/src/main/res/drawable/ic_launcher.png
           base64 -d bg.b64 > app/src/main/res/drawable/bg_home.jpg
           python3 -c "import json,base64; d=json.load(open('icons.json')); [open('app/src/main/res/drawable/'+k+'.png','wb').write(base64.b64decode(v)) for k,v in d.items()]"
-          ls -la app/src/main/res/drawable/
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -38,7 +37,7 @@ jobs:
           unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-8.9/bin" >> $GITHUB_PATH
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace > /tmp/build.log 2>&1; RC=$?; tail -50 /tmp/build.log; exit $RC
+        run: gradle assembleDebug --no-daemon --stacktrace > /tmp/build.log 2>&1; RC=$?; tail -40 /tmp/build.log; exit $RC
       - name: Copy APK to workspace
         run: |
           mkdir -p APK
