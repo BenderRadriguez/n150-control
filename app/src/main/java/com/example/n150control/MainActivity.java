@@ -25,7 +25,6 @@ public class MainActivity extends Activity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         CookieManager.getInstance().setAcceptCookie(true);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(new WebView(this), true);
         showHome();
     }
 
@@ -62,14 +61,12 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     private void openInApp(String url) {
         setContentView(R.layout.activity_browser);
-        web = findViewById(R.id.web);
+        web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
-        s.setDatabaseEnabled(true);
         s.setLoadsImagesAutomatically(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
         final String target = url;
         final boolean[] retried = {false};
         web.setWebViewClient(new WebViewClient() {
@@ -80,12 +77,9 @@ public class MainActivity extends Activity {
                     view.loadUrl(target);
                 }
             }
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return false;
-            }
         });
         web.loadUrl(url);
+        setContentView(web);
     }
 
     private void updateMode() {
