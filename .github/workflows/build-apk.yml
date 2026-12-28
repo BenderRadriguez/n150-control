@@ -38,7 +38,7 @@ jobs:
           unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-8.9/bin" >> $GITHUB_PATH
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace > /tmp/build.log 2>&1; RC=$?; tail -60 /tmp/build.log; exit $RC
+        run: gradle assembleDebug --no-daemon --stacktrace > /tmp/build.log 2>&1; RC=$?; tail -50 /tmp/build.log; exit $RC
       - name: Copy APK to workspace
         run: |
           mkdir -p APK
