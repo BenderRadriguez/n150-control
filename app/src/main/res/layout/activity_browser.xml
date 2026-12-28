@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
-    android:layout_height="match_parent" android:background="#0B1224">
-    <Button android:id="@+id/btn_back" android:layout_width="match_parent"
-        android:layout_height="52dp" android:text="@string/btn_back"
-        android:textSize="16sp" android:textAllCaps="false" />
+    android:layout_height="match_parent" android:fitsSystemWindows="true"
+    android:background="#0B1224">
     <WebView android:id="@+id/web" android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="1" />
+        android:layout_height="match_parent" />
 </LinearLayout>

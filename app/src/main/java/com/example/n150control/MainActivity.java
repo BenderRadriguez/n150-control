@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -21,12 +22,15 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setTitle("N 150");
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(new WebView(this), true);
         showHome();
     }
 
     private void showHome() {
+        web = null;
         setContentView(R.layout.activity_main);
         btnLan = findViewById(R.id.btn_lan);
         btnTs = findViewById(R.id.btn_ts);
@@ -82,9 +86,6 @@ public class MainActivity extends Activity {
             }
         });
         web.loadUrl(url);
-        findViewById(R.id.btn_back).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { showHome(); }
-        });
     }
 
     private void updateMode() {
@@ -94,7 +95,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && findViewById(R.id.btn_back) != null) {
+        if (web != null) {
             showHome();
         } else {
             super.onBackPressed();
