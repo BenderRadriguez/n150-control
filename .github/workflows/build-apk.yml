@@ -47,5 +47,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Update N-150.apk v14: constrained drawable sizes" || true
+          git commit -m "Update N-150.apk v15: layer-list sized icons" || true
           git push || true
