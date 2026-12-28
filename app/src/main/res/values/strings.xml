@@ -5,4 +5,5 @@
     <string name="tile_umbrel">Umbrel OS</string>
     <string name="tile_site">N150 Web UI</string>
     <string name="tile_printer">3D Printer</string>
+    <string name="btn_back">Back</string>
 </resources>
