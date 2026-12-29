@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
         View.OnClickListener cam = new View.OnClickListener() {
             @Override public void onClick(View v) {
                 openInApp(camLan ? "http://192.168.31.138:8554/view"
-                                : "https://n150.tailc642c9.ts.net:8554/");
+                                : "https://n150.tailc642c9.ts.net:8444/");
             }
         };
         findViewById(R.id.btn_cam_home).setOnClickListener(cam);
