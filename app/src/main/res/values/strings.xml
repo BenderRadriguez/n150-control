@@ -5,7 +5,7 @@
     <string name="tile_umbrel">Umbrel OS</string>
     <string name="tile_site">N150 Web UI</string>
     <string name="tile_printer">3D Printer</string>
-    <string name="tile_cameras">Cameras</string>
+    <string name="tile_cameras">Camera</string>
     <string name="cam_home">Home</string>
     <string name="cam_street">Street</string>
     <string name="btn_back">Back</string>
