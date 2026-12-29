@@ -16,9 +16,11 @@ jobs:
       - name: Add images
         run: |
           mkdir -p app/src/main/res/drawable
-          base64 -d icon.b64 > app/src/main/res/drawable/ic_launcher.png
+          base64 -d launcher.b64 > app/src/main/res/drawable/ic_launcher.png
           base64 -d bg.b64 > app/src/main/res/drawable/bg_home.jpg
+          base64 -d cam_bg.b64 > app/src/main/res/drawable/cam_bg.jpg
           python3 -c "import json,base64; d=json.load(open('icons.json')); [open('app/src/main/res/drawable/'+k+'.png','wb').write(base64.b64decode(v)) for k,v in d.items()]"
+          python3 -c "import json,base64; d=json.load(open('cam_icons.json')); [open('app/src/main/res/drawable/'+k+'.png','wb').write(base64.b64decode(v)) for k,v in d.items()]"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -47,5 +49,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Update N-150.apk v15: layer-list sized icons" || true
+          git commit -m "Update N-150.apk v16: cameras + new launcher" || true
           git push || true

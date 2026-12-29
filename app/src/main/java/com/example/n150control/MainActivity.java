@@ -17,6 +17,7 @@ public class MainActivity extends Activity {
     private Button btnLan, btnTs;
     private boolean lan = true;
     private WebView web;
+    private String currentUrl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +31,7 @@ public class MainActivity extends Activity {
 
     private void showHome() {
         web = null;
+        currentUrl = "";
         setContentView(R.layout.activity_main);
         btnLan = findViewById(R.id.btn_lan);
         btnTs = findViewById(R.id.btn_ts);
@@ -56,11 +58,30 @@ public class MainActivity extends Activity {
                 openInApp(lan ? "http://192.168.31.99/" : "https://n150.tailc642c9.ts.net:7443/");
             }
         });
+        findViewById(R.id.btn_cameras).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showCameras(); }
+        });
+    }
+
+    private void showCameras() {
+        web = null;
+        currentUrl = "";
+        setContentView(R.layout.activity_cameras);
+        findViewById(R.id.btn_cam_back).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { showHome(); }
+        });
+        View.OnClickListener cam = new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                openInApp("http://192.168.31.138:8554/home");
+            }
+        };
+        findViewById(R.id.btn_cam_home).setOnClickListener(cam);
+        findViewById(R.id.btn_cam_street).setOnClickListener(cam);
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     private void openInApp(String url) {
-        setContentView(R.layout.activity_browser);
+        currentUrl = url;
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -90,7 +111,8 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (web != null) {
-            showHome();
+            if (currentUrl != null && currentUrl.contains(":8554")) showCameras();
+            else showHome();
         } else {
             super.onBackPressed();
         }
