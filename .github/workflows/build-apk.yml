@@ -16,7 +16,7 @@ jobs:
       - name: Add images
         run: |
           mkdir -p app/src/main/res/drawable
-          base64 -d icon.b64 > app/src/main/res/drawable/ic_launcher.png
+          base64 -d launcher2.b64 > app/src/main/res/drawable/ic_launcher.png
           base64 -d bg.b64 > app/src/main/res/drawable/bg_home.jpg
           base64 -d cam_bg.b64 > app/src/main/res/drawable/cam_bg.jpg
           python3 -c "import json,base64; d=json.load(open('icons.json')); [open('app/src/main/res/drawable/'+k+'.png','wb').write(base64.b64decode(v)) for k,v in d.items()]"
@@ -50,5 +50,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Update N-150.apk v2.0" || true
+          git commit -m "Update N-150.apk v2.2: Umbrella launcher" || true
           git push || true
