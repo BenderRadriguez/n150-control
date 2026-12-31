@@ -30,28 +30,16 @@
         android:text="@string/tile_cameras" android:textSize="30sp" android:textStyle="bold"
         android:textColor="#EDF3FF" android:layout_gravity="center_horizontal"
         android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="8" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="60dp"
-        android:layout_marginTop="36dp" android:orientation="horizontal" android:gravity="center_vertical">
-        <Button android:id="@+id/btn_cam_home" android:layout_width="0dp"
-            android:layout_height="match_parent" android:layout_weight="1"
-            android:background="@drawable/tile" android:drawableLeft="@drawable/ic_home_small"
-            android:drawablePadding="12dp" android:paddingStart="16dp"
-            android:text="@string/cam_home" android:textSize="17sp" android:textAllCaps="false"
-            android:textColor="#EDF3FF" />
-        <TextView android:id="@+id/cam_home_state" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_marginStart="8dp"
-            android:text="…" android:textSize="12sp" android:textColor="#39E6A0" />
-    </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="60dp"
-        android:layout_marginTop="12dp" android:orientation="horizontal" android:gravity="center_vertical">
-        <Button android:id="@+id/btn_cam_street" android:layout_width="0dp"
-            android:layout_height="match_parent" android:layout_weight="1"
-            android:background="@drawable/tile" android:drawableLeft="@drawable/ic_street_small"
-            android:drawablePadding="12dp" android:paddingStart="16dp"
-            android:text="@string/cam_street" android:textSize="17sp" android:textAllCaps="false"
-            android:textColor="#EDF3FF" />
-        <TextView android:id="@+id/cam_street_state" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:layout_marginStart="8dp"
-            android:text="offline" android:textSize="12sp" android:textColor="#FF6B8A" />
-    </LinearLayout>
+    <Button android:id="@+id/btn_cam_home" android:layout_width="match_parent"
+        android:layout_height="72dp" android:layout_marginTop="36dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_home_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/cam_home" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
+    <Button android:id="@+id/btn_cam_street" android:layout_width="match_parent"
+        android:layout_height="72dp" android:layout_marginTop="12dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_street_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/cam_street" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
 </LinearLayout>
