@@ -14,4 +14,5 @@
     <string name="title_nodes">VPN nodes</string>
     <string name="status_loading">Loading…</string>
     <string name="status_offline">Server offline</string>
+    <string name="author">By Kachynskyi</string>
 </resources>
