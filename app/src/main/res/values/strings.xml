@@ -9,11 +9,8 @@
     <string name="cam_home">Home</string>
     <string name="cam_street">Street</string>
     <string name="btn_back">Back</string>
-    <string name="btn_node">Change node</string>
+    <string name="btn_node">Change server 🇷🇺</string>
     <string name="btn_ping">Measure nodes</string>
-    <string name="btn_vpn_toggle">VPN on/off</string>
-    <string name="btn_mihomo">Restart Mihomo</string>
-    <string name="btn_ip">Check IP</string>
     <string name="title_nodes">VPN nodes</string>
     <string name="status_loading">Loading…</string>
     <string name="status_offline">Server offline</string>
