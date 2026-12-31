@@ -7,8 +7,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.animation.AnimationUtils;
 import android.webkit.CookieManager;
 import android.webkit.JsResult;
 import android.webkit.WebChromeClient;
@@ -20,7 +22,6 @@ import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.BufferedReader;
@@ -32,12 +33,19 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private static final String PREFS = "n150";
-    private static final String VER = "v20";
+    private static final String VER = "v2.0";
     private Button btnLan, btnTs;
     private boolean lan = true, camLan = true, inCam = false;
     private WebView web;
     private String cookie = "";
     private TextView statusVpn, statusSys;
+    private final Handler tick = new Handler();
+    private final Runnable poller = new Runnable() {
+        @Override public void run() {
+            if (web == null) new StatusTask().execute();
+            tick.postDelayed(this, 5000);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +62,13 @@ public class MainActivity extends Activity {
         showHome();
         if (cookie.isEmpty()) new LoginTask().execute();
         else new StatusTask().execute();
+        tick.postDelayed(poller, 5000);
+    }
+
+    @Override protected void onDestroy() { tick.removeCallbacks(poller); super.onDestroy(); }
+
+    private void animate(View v) {
+        if (v != null) v.startAnimation(AnimationUtils.loadAnimation(this, R.anim.fade_in));
     }
 
     private void savePref(String key, boolean val) {
@@ -65,8 +80,8 @@ public class MainActivity extends Activity {
     private HttpURLConnection open(String url, String method, String body) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestMethod(method);
-        c.setConnectTimeout(5000);
-        c.setReadTimeout(8000);
+        c.setConnectTimeout(4000);
+        c.setReadTimeout(6000);
         c.setInstanceFollowRedirects(false);
         if (cookie != null && !cookie.isEmpty()) c.setRequestProperty("Cookie", cookie);
         if (body != null) {
@@ -107,7 +122,7 @@ public class MainActivity extends Activity {
 
     private class StatusTask extends AsyncTask<Void, Void, String[]> {
         protected String[] doInBackground(Void... v) {
-            String vpn = "VPN —", sys = "CPU — · RAM — · DISK —";
+            String vpn = "VPN —", sys = "CPU —% · TEMP —°C · RAM —% · DISK —%";
             try {
                 JSONObject j = new JSONObject(read(open(base() + "/api/vpn", "GET", null)));
                 if (j.optBoolean("ok")) {
@@ -120,11 +135,12 @@ public class MainActivity extends Activity {
                 JSONObject s = new JSONObject(read(open(base() + "/api/system", "GET", null)));
                 if (s.optBoolean("ok")) {
                     double cpu = s.optDouble("cpu", 0);
+                    double temp = s.optDouble("temp", 0);
                     JSONObject mem = s.optJSONObject("mem");
                     JSONObject disk = s.optJSONObject("disk");
                     int mp = mem != null ? (int) mem.optDouble("percent", 0) : 0;
                     int dp = disk != null ? (int) disk.optDouble("percent", 0) : 0;
-                    sys = "CPU " + (int) cpu + "% · RAM " + mp + "% · DISK " + dp + "%";
+                    sys = "CPU " + (int) cpu + "% · TEMP " + (int) temp + "°C · RAM " + mp + "% · DISK " + dp + "%";
                 }
             } catch (Exception ignored) {}
             return new String[]{vpn, sys};
@@ -139,15 +155,10 @@ public class MainActivity extends Activity {
         protected String doInBackground(String... a) {
             try {
                 String res = read(open(base() + a[0], a[1].equals("POST") ? "POST" : "GET", a.length > 2 ? a[2] : null));
-                if (a[0].equals("/api/exit")) {
-                    JSONObject j = new JSONObject(res);
-                    return j.optString("country", "?") + " · " + j.optString("ip", "?") + " · " + j.optString("city", "");
-                }
                 return res.length() > 100 ? res.substring(0, 100) : res;
             } catch (Exception e) { return "error: " + e.getMessage(); }
         }
         protected void onPostExecute(String res) {
-            Toast.makeText(MainActivity.this, res, Toast.LENGTH_LONG).show();
             new StatusTask().execute();
             if (findViewById(R.id.nodes_list) != null) new NodesTask().execute();
         }
@@ -196,6 +207,7 @@ public class MainActivity extends Activity {
         web = null;
         inCam = false;
         setContentView(R.layout.activity_main);
+        animate(findViewById(R.id.root_view));
         statusVpn = findViewById(R.id.status_vpn);
         statusSys = findViewById(R.id.status_sys);
         ((TextView) findViewById(R.id.app_ver)).setText("N 150 " + VER);
@@ -209,24 +221,13 @@ public class MainActivity extends Activity {
         findViewById(R.id.btn_printer).setOnClickListener(v -> openInApp(lan ? "http://192.168.31.99/" : "https://n150.tailc642c9.ts.net:7443/"));
         findViewById(R.id.btn_cameras).setOnClickListener(v -> showCameras());
         findViewById(R.id.btn_node).setOnClickListener(v -> showNodes());
-        findViewById(R.id.btn_vpn_toggle).setOnClickListener(v ->
-            new AlertDialog.Builder(MainActivity.this).setTitle("N 150")
-                .setMessage("VPN mode")
-                .setPositiveButton("RULE (VPN on)", (d, w) -> new ActionTask().execute("/api/vpn/mode", "POST", "{\"mode\":\"rule\"}"))
-                .setNegativeButton("DIRECT (VPN off)", (d, w) -> new ActionTask().execute("/api/vpn/mode", "POST", "{\"mode\":\"direct\"}"))
-                .show());
-        findViewById(R.id.btn_mihomo).setOnClickListener(v ->
-            new AlertDialog.Builder(MainActivity.this).setTitle("N 150")
-                .setMessage("Restart Mihomo?")
-                .setPositiveButton("OK", (d, w) -> new ActionTask().execute("/api/lan-gw", "POST", "{}"))
-                .setNegativeButton("Отмена", null).show());
-        findViewById(R.id.btn_ip).setOnClickListener(v -> new ActionTask().execute("/api/exit", "GET"));
     }
 
     private void showNodes() {
         web = null;
         inCam = false;
         setContentView(R.layout.activity_nodes);
+        animate(findViewById(R.id.nodes_info));
         findViewById(R.id.btn_nodes_back).setOnClickListener(v -> showHome());
         findViewById(R.id.btn_measure).setOnClickListener(v -> new ActionTask().execute("/api/ping-all", "POST", "{}"));
         new NodesTask().execute();
@@ -236,6 +237,7 @@ public class MainActivity extends Activity {
         web = null;
         inCam = true;
         setContentView(R.layout.activity_cameras);
+        animate(findViewById(R.id.btn_cam_home));
         final Button cLan = findViewById(R.id.cam_lan), cTs = findViewById(R.id.cam_ts);
         camLan = lan;
         updateMode(cLan, cTs, camLan);
@@ -280,6 +282,7 @@ public class MainActivity extends Activity {
         });
         web.loadUrl(url);
         setContentView(web);
+        animate(web);
     }
 
     private void updateMode(Button a, Button b, boolean first) {
