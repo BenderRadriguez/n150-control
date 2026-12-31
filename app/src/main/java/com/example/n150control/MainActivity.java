@@ -32,12 +32,12 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private static final String PREFS = "n150";
-    private static final String VER = "v2.1";
+    private static final String VER = "v2.3";
     private Button btnLan, btnTs;
     private boolean lan = true, camLan = true, inCam = false;
     private WebView web;
     private String cookie = "";
-    private TextView statusVpn, statusSys;
+    private TextView statusVpn, statusSys, camHomeState;
     private final Handler tick = new Handler();
     private final Runnable poller = new Runnable() {
         @Override public void run() {
@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestMethod(method);
         c.setConnectTimeout(4000);
-        c.setReadTimeout(6000);
+        c.setReadTimeout(45000);
         c.setInstanceFollowRedirects(false);
         if (cookie != null && !cookie.isEmpty()) c.setRequestProperty("Cookie", cookie);
         if (body != null) {
@@ -129,13 +129,13 @@ public class MainActivity extends Activity {
             try {
                 JSONObject s = new JSONObject(read(open(base() + "/api/system", "GET", null)));
                 if (s.optBoolean("ok")) {
-                    double cpu = s.optDouble("cpu", 0);
-                    double temp = s.optDouble("temp", 0);
+                    int cpu = (int) s.optDouble("cpu", 0);
+                    int temp = (int) s.optDouble("temp", 0);
                     JSONObject mem = s.optJSONObject("mem");
                     JSONObject disk = s.optJSONObject("disk");
                     int mp = mem != null ? (int) mem.optDouble("percent", 0) : 0;
                     int dp = disk != null ? (int) disk.optDouble("percent", 0) : 0;
-                    sys = "CPU " + (int) cpu + "% · TEMP " + (int) temp + "°C · RAM " + mp + "% · DISK " + dp + "%";
+                    sys = "CPU " + cpu + "% · TEMP " + temp + "°C · RAM " + mp + "% · DISK " + dp + "%";
                 }
             } catch (Exception ignored) {}
             return new String[]{vpn, sys};
@@ -146,16 +146,22 @@ public class MainActivity extends Activity {
         }
     }
 
-    private class ActionTask extends AsyncTask<String, Void, String> {
-        protected String doInBackground(String... a) {
+    private class CamStateTask extends AsyncTask<Void, Void, Boolean> {
+        protected Boolean doInBackground(Void... v) {
             try {
-                String res = read(open(base() + a[0], a[1].equals("POST") ? "POST" : "GET", a.length > 2 ? a[2] : null));
-                return res.length() > 100 ? res.substring(0, 100) : res;
-            } catch (Exception e) { return "error: " + e.getMessage(); }
+                HttpURLConnection c = (HttpURLConnection) new URL("http://192.168.31.138:8554/frame").openConnection();
+                c.setConnectTimeout(3000); c.setReadTimeout(5000);
+                int code = c.getResponseCode();
+                int len = c.getContentLength();
+                c.disconnect();
+                return code == 200 && len > 1000;
+            } catch (Exception e) { return false; }
         }
-        protected void onPostExecute(String res) {
-            new StatusTask().execute();
-            if (findViewById(R.id.nodes_list) != null) new NodesTask().execute();
+        protected void onPostExecute(Boolean ok) {
+            if (camHomeState != null) {
+                camHomeState.setText(ok ? "online" : "offline");
+                camHomeState.setTextColor(ok ? 0xFF39E6A0 : 0xFFFF6B8A);
+            }
         }
     }
 
@@ -189,8 +195,53 @@ public class MainActivity extends Activity {
                     b.setTextColor(0xFFEDF3FF);
                     b.setOnClickListener(v -> new AlertDialog.Builder(MainActivity.this)
                             .setTitle("N 150").setMessage("Выбрать " + nm + "?")
-                            .setPositiveButton("OK", (d, w) -> new ActionTask()
-                                    .execute("/api/vpn/node", "POST", "{\"group\":\"VPN\",\"name\":\"" + nm + "\"}"))
+                            .setPositiveButton("OK", (d, w) -> new SwitchNodeTask()
+                                    .execute("/api/vpn/node", "{\"group\":\"VPN\",\"name\":\"" + nm + "\"}"))
+                            .setNegativeButton("Отмена", null).show());
+                    list.addView(b);
+                }
+            } catch (Exception e) { info.setText("Нет связи с сервером"); }
+        }
+    }
+
+    private class SwitchNodeTask extends AsyncTask<String, Void, String> {
+        protected String doInBackground(String... a) {
+            try { return read(open(base() + a[0], "POST", a[1])); }
+            catch (Exception e) { return "error"; }
+        }
+        protected void onPostExecute(String r) { new StatusTask().execute(); }
+    }
+
+    private class MeasureTask extends AsyncTask<Void, Void, String> {
+        protected String doInBackground(Void... v) {
+            try { return read(open(base() + "/api/ping-all", "POST", "{}")); }
+            catch (Exception e) { return ""; }
+        }
+        protected void onPostExecute(String raw) {
+            final TextView info = findViewById(R.id.nodes_info);
+            final LinearLayout list = findViewById(R.id.nodes_list);
+            if (info == null || list == null) return;
+            try {
+                JSONObject j = new JSONObject(raw);
+                if (!j.optBoolean("ok")) { info.setText("Ошибка замера"); return; }
+                JSONArray nodes = j.getJSONArray("nodes");
+                list.removeAllViews();
+                int limit = Math.min(10, nodes.length());
+                info.setText("Топ " + limit + " по пингу · текущий: " + j.optString("current", "—"));
+                for (int i = 0; i < limit; i++) {
+                    JSONObject n = nodes.getJSONObject(i);
+                    final String nm = n.getString("name");
+                    int delay = n.optInt("delay", 0);
+                    Button b = new Button(MainActivity.this);
+                    b.setText(nm + " · " + delay + " мс");
+                    b.setAllCaps(false);
+                    b.setTextSize(13);
+                    b.setBackgroundResource(R.drawable.tile);
+                    b.setTextColor(0xFFEDF3FF);
+                    b.setOnClickListener(v -> new AlertDialog.Builder(MainActivity.this)
+                            .setTitle("N 150").setMessage("Выбрать " + nm + "?")
+                            .setPositiveButton("OK", (d, w) -> new SwitchNodeTask()
+                                    .execute("/api/vpn/node", "{\"group\":\"VPN\",\"name\":\"" + nm + "\"}"))
                             .setNegativeButton("Отмена", null).show());
                     list.addView(b);
                 }
@@ -204,7 +255,7 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         statusVpn = findViewById(R.id.status_vpn);
         statusSys = findViewById(R.id.status_sys);
-        ((TextView) findViewById(R.id.app_ver)).setText("N 150 " + VER);
+        ((TextView) findViewById(R.id.app_ver)).setText("N 150 " + VER + " · By Kachynskyi");
         btnLan = findViewById(R.id.btn_lan);
         btnTs = findViewById(R.id.btn_ts);
         updateMode(btnLan, btnTs, lan);
@@ -222,23 +273,34 @@ public class MainActivity extends Activity {
         inCam = false;
         setContentView(R.layout.activity_nodes);
         findViewById(R.id.btn_nodes_back).setOnClickListener(v -> showHome());
-        findViewById(R.id.btn_measure).setOnClickListener(v -> new ActionTask().execute("/api/ping-all", "POST", "{}"));
+        findViewById(R.id.btn_measure).setOnClickListener(v -> {
+            ((TextView) findViewById(R.id.nodes_info)).setText("Замер до 40 секунд…");
+            new MeasureTask().execute();
+        });
         new NodesTask().execute();
     }
 
     private void showCameras() {
         web = null;
         inCam = true;
+        camHomeState = null;
         setContentView(R.layout.activity_cameras);
+        camHomeState = findViewById(R.id.cam_home_state);
+        TextView streetState = findViewById(R.id.cam_street_state);
+        streetState.setText("offline");
+        streetState.setTextColor(0xFFFF6B8A);
+        new CamStateTask().execute();
         final Button cLan = findViewById(R.id.cam_lan), cTs = findViewById(R.id.cam_ts);
         camLan = lan;
         updateMode(cLan, cTs, camLan);
         cLan.setOnClickListener(v -> { camLan = true; savePref("cam_lan", true); updateMode(cLan, cTs, camLan); });
         cTs.setOnClickListener(v -> { camLan = false; savePref("cam_lan", false); updateMode(cLan, cTs, camLan); });
         findViewById(R.id.btn_cam_back).setOnClickListener(v -> showHome());
-        View.OnClickListener cam = v -> openInApp(camLan ? "http://192.168.31.138:8554/view" : "https://n150.tailc642c9.ts.net:8444/");
-        findViewById(R.id.btn_cam_home).setOnClickListener(cam);
-        findViewById(R.id.btn_cam_street).setOnClickListener(cam);
+        findViewById(R.id.btn_cam_home).setOnClickListener(v -> openInApp(camLan ? "http://192.168.31.138:8554/view" : "https://n150.tailc642c9.ts.net:8444/"));
+        findViewById(R.id.btn_cam_street).setOnClickListener(v ->
+            new AlertDialog.Builder(MainActivity.this).setTitle("N 150")
+                .setMessage("Уличная камера пока не подключена")
+                .setPositiveButton("OK", null).show());
     }
 
     @SuppressLint("SetJavaScriptEnabled")
