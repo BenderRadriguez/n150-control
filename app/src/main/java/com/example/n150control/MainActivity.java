@@ -10,7 +10,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
 import android.view.WindowManager;
-import android.view.animation.AnimationUtils;
 import android.webkit.CookieManager;
 import android.webkit.JsResult;
 import android.webkit.WebChromeClient;
@@ -33,7 +32,7 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private static final String PREFS = "n150";
-    private static final String VER = "v2.0";
+    private static final String VER = "v2.1";
     private Button btnLan, btnTs;
     private boolean lan = true, camLan = true, inCam = false;
     private WebView web;
@@ -66,10 +65,6 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() { tick.removeCallbacks(poller); super.onDestroy(); }
-
-    private void animate(View v) {
-        if (v != null) v.startAnimation(AnimationUtils.loadAnimation(this, R.anim.fade_in));
-    }
 
     private void savePref(String key, boolean val) {
         getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(key, val).apply();
@@ -207,7 +202,6 @@ public class MainActivity extends Activity {
         web = null;
         inCam = false;
         setContentView(R.layout.activity_main);
-        animate(findViewById(R.id.root_view));
         statusVpn = findViewById(R.id.status_vpn);
         statusSys = findViewById(R.id.status_sys);
         ((TextView) findViewById(R.id.app_ver)).setText("N 150 " + VER);
@@ -227,7 +221,6 @@ public class MainActivity extends Activity {
         web = null;
         inCam = false;
         setContentView(R.layout.activity_nodes);
-        animate(findViewById(R.id.nodes_info));
         findViewById(R.id.btn_nodes_back).setOnClickListener(v -> showHome());
         findViewById(R.id.btn_measure).setOnClickListener(v -> new ActionTask().execute("/api/ping-all", "POST", "{}"));
         new NodesTask().execute();
@@ -237,7 +230,6 @@ public class MainActivity extends Activity {
         web = null;
         inCam = true;
         setContentView(R.layout.activity_cameras);
-        animate(findViewById(R.id.btn_cam_home));
         final Button cLan = findViewById(R.id.cam_lan), cTs = findViewById(R.id.cam_ts);
         camLan = lan;
         updateMode(cLan, cTs, camLan);
@@ -282,7 +274,6 @@ public class MainActivity extends Activity {
         });
         web.loadUrl(url);
         setContentView(web);
-        animate(web);
     }
 
     private void updateMode(Button a, Button b, boolean first) {
