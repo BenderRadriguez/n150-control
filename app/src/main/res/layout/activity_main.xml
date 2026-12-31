@@ -1,86 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_view" android:orientation="vertical"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@drawable/bg_home" android:fitsSystemWindows="true">
-    <LinearLayout android:orientation="vertical" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:paddingStart="18dp"
-        android:paddingEnd="18dp" android:paddingTop="50dp" android:paddingBottom="28dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/app_name" android:textSize="30sp" android:textStyle="bold"
-            android:textColor="#EDF3FF" android:layout_gravity="center_horizontal"
-            android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="8" />
-        <TextView android:id="@+id/status_vpn" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="6dp"
-            android:text="@string/status_loading" android:textSize="13sp"
-            android:textColor="#CFE3F3" android:gravity="center"
-            android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="4" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="50dp"
-            android:orientation="horizontal" android:layout_marginTop="14dp">
-            <Button android:id="@+id/btn_lan" android:layout_width="0dp"
-                android:layout_height="match_parent" android:layout_weight="1"
-                android:layout_marginEnd="6dp" android:background="@drawable/tile_active"
-                android:drawableLeft="@drawable/ic_lan_small" android:drawablePadding="8dp"
-                android:paddingStart="12dp" android:paddingEnd="6dp"
-                android:text="@string/mode_lan" android:textSize="15sp" android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
-            <Button android:id="@+id/btn_ts" android:layout_width="0dp"
-                android:layout_height="match_parent" android:layout_weight="1"
-                android:layout_marginStart="6dp" android:background="@drawable/tile"
-                android:drawableLeft="@drawable/ic_ts_small" android:drawablePadding="8dp"
-                android:paddingStart="10dp" android:paddingEnd="6dp"
-                android:text="@string/mode_ts" android:textSize="15sp" android:textAllCaps="false"
-                android:textColor="#EDF3FF" />
-        </LinearLayout>
-        <Button android:id="@+id/btn_umbrel" android:layout_width="match_parent"
-            android:layout_height="72dp" android:layout_marginTop="16dp"
-            android:background="@drawable/tile" android:drawableLeft="@drawable/ic_umbrel_small"
-            android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
-            android:text="@string/tile_umbrel" android:textSize="19sp" android:textAllCaps="false"
+    android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="50dp"
+    android:paddingBottom="18dp" android:background="@drawable/bg_home"
+    android:fitsSystemWindows="true">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/app_name" android:textSize="30sp" android:textStyle="bold"
+        android:textColor="#EDF3FF" android:layout_gravity="center_horizontal"
+        android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="8" />
+    <TextView android:id="@+id/status_vpn" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:text="@string/status_loading" android:textSize="13sp"
+        android:textColor="#CFE3F3" android:gravity="center"
+        android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="4" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp"
+        android:orientation="horizontal" android:layout_marginTop="14dp">
+        <Button android:id="@+id/btn_lan" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginEnd="6dp" android:background="@drawable/tile_active"
+            android:drawableLeft="@drawable/ic_lan_small" android:drawablePadding="8dp"
+            android:paddingStart="12dp" android:paddingEnd="6dp"
+            android:text="@string/mode_lan" android:textSize="15sp" android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+        <Button android:id="@+id/btn_ts" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:background="@drawable/tile"
+            android:drawableLeft="@drawable/ic_ts_small" android:drawablePadding="8dp"
+            android:paddingStart="10dp" android:paddingEnd="6dp"
+            android:text="@string/mode_ts" android:textSize="15sp" android:textAllCaps="false"
             android:textColor="#EDF3FF" />
-        <Button android:id="@+id/btn_site" android:layout_width="match_parent"
-            android:layout_height="72dp" android:layout_marginTop="12dp"
-            android:background="@drawable/tile" android:drawableLeft="@drawable/ic_web_small"
-            android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
-            android:text="@string/tile_site" android:textSize="19sp" android:textAllCaps="false"
-            android:textColor="#EDF3FF" />
-        <Button android:id="@+id/btn_printer" android:layout_width="match_parent"
-            android:layout_height="72dp" android:layout_marginTop="12dp"
-            android:background="@drawable/tile" android:drawableLeft="@drawable/ic_printer_small"
-            android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
-            android:text="@string/tile_printer" android:textSize="19sp" android:textAllCaps="false"
-            android:textColor="#EDF3FF" />
-        <Button android:id="@+id/btn_cameras" android:layout_width="match_parent"
-            android:layout_height="72dp" android:layout_marginTop="12dp"
-            android:background="@drawable/tile" android:drawableLeft="@drawable/ic_cam_small"
-            android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
-            android:text="@string/tile_cameras" android:textSize="19sp" android:textAllCaps="false"
-            android:textColor="#EDF3FF" />
-        <Button android:id="@+id/btn_node" android:layout_width="match_parent"
-            android:layout_height="60dp" android:layout_marginTop="18dp"
-            android:background="@drawable/tile" android:text="@string/btn_node"
-            android:textSize="16sp" android:textAllCaps="false" android:textColor="#EDF3FF" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginTop="10dp">
-            <Button android:id="@+id/btn_vpn_toggle" android:layout_width="0dp"
-                android:layout_height="52dp" android:layout_weight="1" android:layout_marginEnd="5dp"
-                android:background="@drawable/tile" android:text="@string/btn_vpn_toggle"
-                android:textSize="13sp" android:textAllCaps="false" android:textColor="#EDF3FF" />
-            <Button android:id="@+id/btn_mihomo" android:layout_width="0dp"
-                android:layout_height="52dp" android:layout_weight="1" android:layout_marginStart="5dp"
-                android:background="@drawable/tile" android:text="@string/btn_mihomo"
-                android:textSize="13sp" android:textAllCaps="false" android:textColor="#EDF3FF" />
-        </LinearLayout>
-        <Button android:id="@+id/btn_ip" android:layout_width="match_parent"
-            android:layout_height="52dp" android:layout_marginTop="10dp"
-            android:background="@drawable/tile" android:text="@string/btn_ip"
-            android:textSize="14sp" android:textAllCaps="false" android:textColor="#EDF3FF" />
-        <TextView android:id="@+id/status_sys" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="16dp"
-            android:text="CPU — · RAM — · DISK —" android:textSize="12sp"
-            android:textColor="#9FB0D4" android:gravity="center" />
-        <TextView android:id="@+id/app_ver" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="6dp"
-            android:text="N 150 v20" android:textSize="11sp"
-            android:textColor="#7F91B5" android:gravity="center" />
     </LinearLayout>
-</ScrollView>
+    <Button android:id="@+id/btn_umbrel" android:layout_width="match_parent"
+        android:layout_height="68dp" android:layout_marginTop="16dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_umbrel_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/tile_umbrel" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
+    <Button android:id="@+id/btn_site" android:layout_width="match_parent"
+        android:layout_height="68dp" android:layout_marginTop="12dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_web_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/tile_site" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
+    <Button android:id="@+id/btn_printer" android:layout_width="match_parent"
+        android:layout_height="68dp" android:layout_marginTop="12dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_printer_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/tile_printer" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
+    <Button android:id="@+id/btn_cameras" android:layout_width="match_parent"
+        android:layout_height="68dp" android:layout_marginTop="12dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_cam_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/tile_cameras" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
+    <Button android:id="@+id/btn_node" android:layout_width="match_parent"
+        android:layout_height="68dp" android:layout_marginTop="12dp"
+        android:background="@drawable/tile" android:drawableLeft="@drawable/ic_server_small"
+        android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
+        android:text="@string/btn_node" android:textSize="19sp" android:textAllCaps="false"
+        android:textColor="#EDF3FF" />
+    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:id="@+id/status_sys" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="CPU —% · TEMP —°C · RAM —% · DISK —%"
+        android:textSize="12sp" android:textColor="#CFE3F3" android:gravity="center"
+        android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="4" />
+    <TextView android:id="@+id/app_ver" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:text="N 150 v2.0" android:textSize="11sp"
+        android:textColor="#9FB0D4" android:gravity="center" />
+</LinearLayout>
