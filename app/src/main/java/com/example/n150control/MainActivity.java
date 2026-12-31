@@ -32,12 +32,12 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private static final String PREFS = "n150";
-    private static final String VER = "v2.3";
+    private static final String VER = "v2.4";
     private Button btnLan, btnTs;
     private boolean lan = true, camLan = true, inCam = false;
     private WebView web;
     private String cookie = "";
-    private TextView statusVpn, statusSys, camHomeState;
+    private TextView statusVpn, statusSys;
     private final Handler tick = new Handler();
     private final Runnable poller = new Runnable() {
         @Override public void run() {
@@ -143,25 +143,6 @@ public class MainActivity extends Activity {
         protected void onPostExecute(String[] r) {
             if (statusVpn != null) statusVpn.setText(r[0]);
             if (statusSys != null) statusSys.setText(r[1]);
-        }
-    }
-
-    private class CamStateTask extends AsyncTask<Void, Void, Boolean> {
-        protected Boolean doInBackground(Void... v) {
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL("http://192.168.31.138:8554/frame").openConnection();
-                c.setConnectTimeout(3000); c.setReadTimeout(5000);
-                int code = c.getResponseCode();
-                int len = c.getContentLength();
-                c.disconnect();
-                return code == 200 && len > 1000;
-            } catch (Exception e) { return false; }
-        }
-        protected void onPostExecute(Boolean ok) {
-            if (camHomeState != null) {
-                camHomeState.setText(ok ? "online" : "offline");
-                camHomeState.setTextColor(ok ? 0xFF39E6A0 : 0xFFFF6B8A);
-            }
         }
     }
 
@@ -283,13 +264,7 @@ public class MainActivity extends Activity {
     private void showCameras() {
         web = null;
         inCam = true;
-        camHomeState = null;
         setContentView(R.layout.activity_cameras);
-        camHomeState = findViewById(R.id.cam_home_state);
-        TextView streetState = findViewById(R.id.cam_street_state);
-        streetState.setText("offline");
-        streetState.setTextColor(0xFFFF6B8A);
-        new CamStateTask().execute();
         final Button cLan = findViewById(R.id.cam_lan), cTs = findViewById(R.id.cam_ts);
         camLan = lan;
         updateMode(cLan, cTs, camLan);
