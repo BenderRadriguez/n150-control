@@ -2,9 +2,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root_view" android:orientation="vertical"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="125dp"
+    android:paddingStart="18dp" android:paddingEnd="18dp" android:paddingTop="60dp"
     android:paddingBottom="20dp" android:background="@drawable/bg_home"
     android:fitsSystemWindows="true">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="" android:textSize="30sp" />
+
     <TextView android:id="@+id/status_vpn" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:layout_marginTop="4dp"
         android:text="@string/status_loading" android:textSize="13sp"
@@ -67,7 +70,7 @@
             android:textSize="12sp" android:textColor="#EDF3FF" android:gravity="center" />
         <TextView android:id="@+id/app_ver" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="3dp"
-            android:text="N 150 v2.6 · By Kachynskyi" android:textSize="11sp"
+            android:text="N 150 v2.7 · By Kachynskyi" android:textSize="11sp"
             android:textColor="#CFE3F3" android:gravity="center" />
     </LinearLayout>
 </LinearLayout>
