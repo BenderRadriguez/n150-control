@@ -2,14 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="match_parent" android:paddingStart="18dp"
-    android:paddingEnd="18dp" android:paddingTop="80dp" android:paddingBottom="24dp"
-    android:background="@drawable/cam_bg">
-    <Button android:id="@+id/btn_cam_back" android:layout_width="wrap_content"
-        android:layout_height="48dp" android:background="@drawable/tile"
-        android:text="@string/btn_back" android:textSize="15sp"
-        android:textAllCaps="false" android:textColor="#EDF3FF" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp"
-        android:orientation="horizontal" android:layout_marginTop="14dp">
+    android:paddingEnd="18dp" android:paddingTop="60dp" android:paddingBottom="20dp"
+    android:background="@drawable/cam_bg" android:fitsSystemWindows="true">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="" android:textSize="30sp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/tile_cameras" android:textSize="30sp" android:textStyle="bold"
+        android:textColor="#EDF3FF" android:layout_gravity="center_horizontal"
+        android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="8" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+        android:orientation="horizontal" android:layout_marginTop="12dp">
         <Button android:id="@+id/cam_lan" android:layout_width="0dp"
             android:layout_height="match_parent" android:layout_weight="1"
             android:layout_marginEnd="6dp" android:background="@drawable/tile_active"
@@ -25,21 +29,21 @@
             android:text="@string/mode_ts" android:textSize="15sp" android:textAllCaps="false"
             android:textColor="#EDF3FF" />
     </LinearLayout>
-    <Space android:layout_width="match_parent" android:layout_height="40dp" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="@string/tile_cameras" android:textSize="30sp" android:textStyle="bold"
-        android:textColor="#EDF3FF" android:layout_gravity="center_horizontal"
-        android:shadowColor="#000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="8" />
     <Button android:id="@+id/btn_cam_home" android:layout_width="match_parent"
-        android:layout_height="72dp" android:layout_marginTop="36dp"
+        android:layout_height="56dp" android:layout_marginTop="12dp"
         android:background="@drawable/tile" android:drawableLeft="@drawable/ic_home_small"
         android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
         android:text="@string/cam_home" android:textSize="19sp" android:textAllCaps="false"
         android:textColor="#EDF3FF" />
     <Button android:id="@+id/btn_cam_street" android:layout_width="match_parent"
-        android:layout_height="72dp" android:layout_marginTop="12dp"
+        android:layout_height="56dp" android:layout_marginTop="10dp"
         android:background="@drawable/tile" android:drawableLeft="@drawable/ic_street_small"
         android:drawablePadding="16dp" android:paddingStart="20dp" android:paddingEnd="14dp"
         android:text="@string/cam_street" android:textSize="19sp" android:textAllCaps="false"
         android:textColor="#EDF3FF" />
+    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <Button android:id="@+id/btn_cam_back" android:layout_width="match_parent"
+        android:layout_height="56dp" android:layout_marginBottom="36dp"
+        android:background="@drawable/tile" android:text="@string/btn_back"
+        android:textSize="19sp" android:textAllCaps="false" android:textColor="#EDF3FF" />
 </LinearLayout>

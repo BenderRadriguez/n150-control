@@ -32,7 +32,7 @@ import java.nio.charset.StandardCharsets;
 
 public class MainActivity extends Activity {
     private static final String PREFS = "n150";
-    private static final String VER = "v2.8";
+    private static final String VER = "v2.9";
     private Button btnLan, btnTs;
     private boolean lan = true, camLan = true, inCam = false;
     private WebView web;

@@ -48,5 +48,5 @@ jobs:
           git config user.name "BenderRadriguez"
           git config user.email "130314455+BenderRadriguez@users.noreply.github.com"
           git add APK/N-150.apk
-          git commit -m "Update N-150.apk v2.8: refreshed all icons (iVBORw0K)" || true
+          git commit -m "Update N-150.apk v2.9: camera layout like home (iVBORw0K)" || true
           git push || true
